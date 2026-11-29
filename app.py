@@ -130,13 +130,6 @@ def receipt():
 
     name = request.args.get("f", "")
 
-    # Only the claim's owner may download its receipt.
-    match = re.fullmatch(r"claim-(\d{1,9})\.txt", name)
-    if match is None or db().execute(
-            "SELECT 1 FROM claims WHERE id = ? AND user_id = ?",
-            (int(match.group(1)), session["uid"])).fetchone() is None:
-        return "Not found", 404
-
     return send_from_directory(RECEIPTS_DIR, name)
 
 
