@@ -1,0 +1,10 @@
+# Keep the default rules and add one for this codebase.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "flask-hardcoded-secret-key"
+description = "Flask secret key written as a string literal"
+regex = '''(?i)secret_key\s*=\s*["']([^"']{8,})["']'''
+secretGroup = 1
+keywords = ["secret_key"]

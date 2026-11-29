@@ -1,0 +1,41 @@
+rules:
+  - id: flask-route-without-session-check
+    languages: [python]
+    severity: ERROR
+    message: Flask route has no login check. Add one, or record why it is public.
+    metadata: {cwe: "CWE-306"}
+    patterns:
+      - pattern: |
+          @app.route(...)
+          def $F(...):
+              ...
+      - pattern-not: |
+          @app.route(...)
+          def $F(...):
+              ...
+              if "uid" not in session:
+                  ...
+              ...
+  - id: jinja-safe-filter
+    languages: [generic]
+    severity: ERROR
+    message: The safe filter switches off HTML escaping (stored XSS risk).
+    metadata: {cwe: "CWE-79"}
+    paths:
+      include: ["*.html"]
+    pattern-regex: \|\s*safe\b
+  # Added because Bandit rates SQL built in a variable as LOW confidence.
+  - id: flask-request-data-in-sql
+    languages: [python]
+    severity: ERROR
+    message: Request data reaches the SQL text. Use ? placeholders.
+    metadata: {cwe: "CWE-89"}
+    mode: taint
+    pattern-sources:
+      - pattern: flask.request.$ATTR.get(...)
+      - pattern: request.$ATTR.get(...)
+      - pattern: request.$ATTR[...]
+    pattern-sinks:
+      - patterns:
+          - pattern: $DB.execute($SQL, ...)
+          - focus-metavariable: $SQL

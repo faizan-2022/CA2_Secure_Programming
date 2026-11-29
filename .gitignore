@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+expenses.db
+*.json.report
+reports/
+.pytest_cache/
+.hypothesis/

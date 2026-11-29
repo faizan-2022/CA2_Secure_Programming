@@ -1,0 +1,13 @@
+[
+  {"who": "jdoe",   "path": "/claim/1",               "status": 200, "must_not": ""},
+  {"who": "jdoe",   "path": "/claim/3",               "status": 404, "must_not": "Tesco"},
+  {"who": "anon",   "path": "/claim/3",               "status": 302, "must_not": "Tesco"},
+  {"who": "jdoe",   "path": "/receipt?f=claim-1.txt", "status": 200, "must_not": ""},
+  {"who": "jdoe",   "path": "/receipt?f=claim-3.txt", "status": 404, "must_not": "receipt for claim 3"},
+  {"who": "anon",   "path": "/receipt?f=claim-3.txt", "status": 302, "must_not": "receipt for claim 3"},
+  {"who": "jdoe",   "path": "/admin/users",           "status": 403, "must_not": "rsmith"},
+  {"who": "anon",   "path": "/admin/users",           "status": 302, "must_not": "rsmith"},
+  {"who": "admin",  "path": "/admin/users",           "status": 200, "must_not": ""},
+  {"who": "jdoe",   "path": "/export",                "status": 403, "must_not": "Hotel Riu"},
+  {"who": "achen",  "path": "/export",                "status": 200, "must_not": ""}
+]
